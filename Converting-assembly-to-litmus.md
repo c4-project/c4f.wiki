@@ -21,6 +21,10 @@ The general process for litmus-ifying assembly seems to be this:
 8. Tabulate threads;
 9. Insert postcondition.
 
+## Stack
+
+`herd7` doesn't seem to model call stacks in the general case.  Since (at time of writing) `memalloy` models thread-local variables on the heap, the stacks don't actually get used, and so we can eliminate anything that touches them.  This might need to change if the upstream behaviour changes.
+
 ## Position independence
 
 To make step 5 easier, we need to tell the compiler _not_ to generate position-independent code.  This corresponds to `-fno-pic` on GCC-likes.
@@ -37,17 +41,30 @@ Known as `X86` in litmus tests.
 
 - Pass `-m32` to GCC-likes to force 32-bit compilation.
 - Use Intel syntax (`-masm=intel` on GCC-likes).
+- `herd7` doesn't understand the 8-bit sub-registers (`AL`, `AH`, etc.)
+
+Variable references are easy to handle (they become `DWORD PTR varname`).
 
 As of time of writing, `herd7` doesn't understand `CMPXCHG`, which makes translating read-modify-write programs impossible.
 
-### AMD64
+### x86-64
 
-Most of the above will apply here, too.
+Not tested yet.
 
-### Arm
+### Arm
 
-### AArch64
+- The `arm-none-eabi` version of GCC emits cmpxchg as a call into the C library, but doesn't do this for atomic loads and stores.  The armhf version of `arm-linux-gnueabi` doesn't, and is probably the compiler to use.
+- Heap variable references _don't_ mention their variable by name, and instead become register+immediate offset references.  In `gcc`, the register gets loaded (eventually, modulo register spilling) with the value of an 'anchor' label, and metadata below it stores information about which variable corresponds to which offset.  We can probably reconstitute the variable references from this.
+
+### AArch64
+
+Not tested yet.
 
 ### PowerPC
 
 Known as `PPC` in litmus tests.
+
+- `gcc` emits variable references in two steps: it'll shift half of the variable address into a register, then add the other half as part of the load or store instruction.  It isn't immediately clear how these translate into `herd7`.
+- `herd7` doesn't understand some syntactic sugarings that `gcc` is fond of emitting.
+- `gcc` (and probably `clang`) seems to emit instructions that `herd7` doesn't understand, even when desugared.  For example, the above idiom generates `lis` (load immediate shifted), which is sugar for `addis` (add immediate shifted); `herd7` doesn't understand the shifted form of `addi`.
+- `herd7` requires registers to have a `R` prefix; `gcc` emits them without (as raw numbers).
