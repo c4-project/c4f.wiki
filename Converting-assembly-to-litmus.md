@@ -33,11 +33,19 @@ When in `-fpic` mode, compilers calculate the position of heap variables by calc
 
 When in `-fno-pic` mode, the compiler tends to just use fixed offsets from a specific label (and, in some architectures, even mentions the variable by name when referencing it).  This is much easier to work with.
 
+## Cross-compilers
+
+The architecture notes below mention possible compilers for each architecture.  These are from the perspective of an `x86-64` machine running Debian GNU/Linux buster.
+
+To install a GCC cross-compiler `foo-bar-baz-gcc` on Debian, use `sudo apt install gcc-foo-bar-baz`.
+
 ## Specific architectures
 
 ### x86 (32-bit)
 
 Known as `X86` in litmus tests.
+
+**Possible compilers:** `clang`, `gcc`
 
 - Pass `-m32` to GCC-likes to force 32-bit compilation.
 - Use Intel syntax (`-masm=intel` on GCC-likes).
@@ -51,9 +59,13 @@ As of time of writing, `herd7` doesn't understand `CMPXCHG`, which makes transla
 
 Not tested yet.
 
+**Possible compilers:** `clang`, `gcc`
+
 ### Arm
 
-- The `arm-none-eabi` version of GCC emits cmpxchg as a call into the C library, but doesn't do this for atomic loads and stores.  The armhf version of `arm-linux-gnueabi` doesn't, and is probably the compiler to use.
+***Possible compilers:*** `arm-linux-gnueabihf-gcc` `arm-none-eabi-gcc` (but see below).  Others, such as `armel` compilers, might also work.
+
+- The `arm-none-eabi` version of GCC emits cmpxchg as a call into the C library, but doesn't do this for atomic loads and stores.  `arm-linux-gnueabihf` doesn't, and is probably the compiler to use.
 - Heap variable references _don't_ mention their variable by name, and instead become register+immediate offset references.  In `gcc`, the register gets loaded (eventually, modulo register spilling) with the value of an 'anchor' label, and metadata below it stores information about which variable corresponds to which offset.  We can probably reconstitute the variable references from this.
 
 ### AArch64
@@ -63,6 +75,8 @@ Not tested yet.
 ### PowerPC
 
 Known as `PPC` in litmus tests.
+
+***Possible compilers:*** `powerpc-linux-gnu-gcc`
 
 - `gcc` emits variable references in two steps: it'll shift half of the variable address into a register, then add the other half as part of the load or store instruction.  It isn't immediately clear how these translate into `herd7`.
 - `herd7` doesn't understand some syntactic sugarings that `gcc` is fond of emitting.
