@@ -33,6 +33,17 @@ When in `-fpic` mode, compilers calculate the position of heap variables by calc
 
 When in `-fno-pic` mode, the compiler tends to just use fixed offsets from a specific label (and, in some architectures, even mentions the variable by name when referencing it).  This is much easier to work with.
 
+## Syntactic sugar
+
+Herd doesn't understand the following syntactic sugar:
+
+### x86 (32-bit)
+
+- `gas`-style compiler directives (things starting with `.`) (remove);
+- Hexadecimal literals (AT&T: `0xDEADBEEF`, Intel: `DEADBEEFh`) (convert to decimal);
+- Register names that aren't `UPPERCASE` (lowercase them);
+- `gas`-style comments (remove or convert to OCaml-style).
+
 ## Cross-compilers
 
 The architecture notes below mention possible compilers for each architecture.  These are from the perspective of an `x86-64` machine running Debian GNU/Linux buster.
@@ -45,19 +56,21 @@ To install a GCC cross-compiler `foo-bar-baz-gcc` on Debian, use `sudo apt insta
 
 Known as `X86` in litmus tests.
 
+#### GCC/`gas`-style compilers
+
 **Possible compilers:** `clang`, `gcc`
 
 - Pass `-m32` to GCC-likes to force 32-bit compilation.
-- Use Intel syntax (`-masm=intel` on GCC-likes).
+- ~Use Intel syntax (`-masm=intel` on GCC-likes).~  (It turns out that `herd7`'s parser _does_ understand AT&T syntax). 
 - `herd7` doesn't understand the 8-bit sub-registers (`AL`, `AH`, etc.)
 
-Variable references are easy to handle (they become `DWORD PTR varname`).
+Variable references are easy to handle, so long as `-fpic` is off (they become `DWORD PTR varname` in Intel syntax, and just the variable name otherwise).
 
 As of time of writing, `herd7` doesn't understand `CMPXCHG`, which makes translating read-modify-write programs impossible.
 
 ### x86-64
 
-Not tested yet.
+Herd doesn't seem to support x86-64 yet.
 
 **Possible compilers:** `clang`, `gcc`
 
