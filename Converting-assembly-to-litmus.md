@@ -21,6 +21,8 @@ The general process for litmus-ifying assembly seems to be this:
 8. Tabulate threads;
 9. Insert postcondition.
 
+In `act`, at time of writing, most of this (that has been implemented) happens in the `Sanitiser.ml` module.
+
 ## Stack
 
 `herd7` doesn't seem to model call stacks in the general case.  Since (at time of writing) `memalloy` models thread-local variables on the heap, the stacks don't actually get used, and so we can eliminate anything that touches them.  This might need to change if the upstream behaviour changes.
@@ -37,12 +39,26 @@ When in `-fno-pic` mode, the compiler tends to just use fixed offsets from a spe
 
 Herd doesn't understand the following syntactic sugar:
 
+### In general
+
+- Identifiers starting with anything other than a letter, or containing `$` (mangle);
+
 ### x86 (32-bit)
 
 - `gas`-style compiler directives (things starting with `.`) (remove);
 - Hexadecimal literals (AT&T: `0xDEADBEEF`, Intel: `DEADBEEFh`) (convert to decimal);
 - Register names that aren't `UPPERCASE` (lowercase them);
 - `gas`-style comments (remove or convert to OCaml-style).
+
+## Stack operations
+
+Herd doesn't (seemingly) implement stacks, so anything that manipulates the stack needs rewriting.  While `memalloy` witnesses don't use stack variables, the compiler (in all its wisdom) might do, so we need to handle them in a rudimentary way.
+
+At time of writing, the right way to do this (not yet implemented) seems to be:
+
+- Remove anything that mentions the stack pointer (eg. `%esp` in x86).  `memalloy` witnesses don't call anything once stripped of any test harness code.
+- Remove anything that involves calling or returning from a call (eg. `call`, `enter`, `leave`, `ret` in x86?)
+- Convert every reference to an automatic variable into a per-thread heap location.  This will probably depend a lot on how the particular compiler handles automatic variables.  In GCC x86, for example, they tend to be offsets from the base pointer `%ebp`, which is easy enough to detect and convert (eg, `-8(%ebp)` on thread 0 could become `t0s8`).  This, of course, goes out of the window quickly if the emitted code modifies the base pointer.
 
 ## Cross-compilers
 
@@ -62,7 +78,7 @@ Known as `X86` in litmus tests.
 
 - Pass `-m32` to GCC-likes to force 32-bit compilation.
 - ~Use Intel syntax (`-masm=intel` on GCC-likes).~  (It turns out that `herd7`'s parser _does_ understand AT&T syntax). 
-- `herd7` doesn't understand the 8-bit sub-registers (`AL`, `AH`, etc.)
+- `herd7` doesn't understand the 8-bit sub-registers (`AL`, `AH`, etc.), the stack pointers (`EBP`, `ESP`, etc), or the 64-bit registers (`RAX`, `RBX`, etc).  It probably doesn't understand MMX, x87, etc, but I haven't checked.
 
 Variable references are easy to handle, so long as `-fpic` is off (they become `DWORD PTR varname` in Intel syntax, and just the variable name otherwise).
 
