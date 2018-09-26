@@ -45,6 +45,8 @@ Herd doesn't understand the following syntactic sugar:
 
 ### x86 (32-bit)
 
+- `sub` (use `add` instead?);
+- Most of AT&T syntax (output Intel instead);
 - `gas`-style compiler directives (things starting with `.`) (remove);
 - Hexadecimal literals (AT&T: `0xDEADBEEF`, Intel: `DEADBEEFh`) (convert to decimal);
 - Register names that aren't `UPPERCASE` (lowercase them);
@@ -77,7 +79,7 @@ Known as `X86` in litmus tests.
 **Possible compilers:** `clang`, `gcc`
 
 - Pass `-m32` to GCC-likes to force 32-bit compilation.
-- ~Use Intel syntax (`-masm=intel` on GCC-likes).~  (It turns out that `herd7`'s parser _does_ understand AT&T syntax). 
+- Need to output Intel syntax: Herd's understanding of AT&T syntax only stretches as far as understanding `$`-prefixed numbers and size suffixes.
 - `herd7` doesn't understand the 8-bit sub-registers (`AL`, `AH`, etc.), the stack pointers (`EBP`, `ESP`, etc), or the 64-bit registers (`RAX`, `RBX`, etc).  It probably doesn't understand MMX, x87, etc, but I haven't checked.
 
 Variable references are easy to handle, so long as `-fpic` is off (they become `DWORD PTR varname` in Intel syntax, and just the variable name otherwise).
