@@ -8,5 +8,6 @@ Also see the `README`.
 
 ## Information for developers
 
+- [[Code conventions]]: why things are how they are
 - [[Overall design]]: making sense of `act`'s module soup
 - [[Converting assembly to litmus]]: observational notes on how we might sanitise assembly output
