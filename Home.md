@@ -4,7 +4,16 @@
 
 Also see the `README`.
 
+### General information
+
 - [[Generating input]]
+
+### Command documentation
+
+- [[Compare]]: compare litmus output across compilers
+- [[Explain]]: annotate an assembly file with `act`'s analysis
+- [[Litmusify]]: convert a single assembly file to a litmus test
+- [[Test]]: test compilers using Herd and a Memalloy-style input corpus
 
 ## Information for developers
 
