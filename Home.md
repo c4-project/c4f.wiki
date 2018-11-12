@@ -7,6 +7,7 @@ Also see the `README`.
 ### General information
 
 - [[Generating input]]
+- [[Filtering predicates]]: the syntax of `-filter-compilers` and `-filter-machines` flags
 
 ### Command documentation
 
