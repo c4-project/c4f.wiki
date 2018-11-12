@@ -6,7 +6,7 @@ Many of the `act` subcommands that range over multiple compilers take two option
 
 Internally, the predicates parse as [blang](https://ocaml.janestreet.com/ocaml-core/latest/doc/core_kernel/Core_kernel/Blang/) expressions.  In practice, this means that they can take any of the following forms:
 
-* A primitive predicate (which depends on whether we're filtering a machine, compiler, or ID; see below);
+* A primitive predicate (which depends on what we're filtering; see below);
 * `true`;
 * `false`;
 * `(and <exprs>)`, where `<exprs>` is a list of predicates;
