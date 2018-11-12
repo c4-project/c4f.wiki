@@ -1,5 +1,15 @@
 The `compare` command takes a C file, runs every compiler against it, and prints each generated litmus test, in Markdown, on standard output.
 
+## Synopsis
+
+```
+$ act compare [FLAGS] C_FILE
+```
+
+## Details
+
+`[FLAGS]` accepts the [[standard flags]] and [[filtering predicates]].
+
 ## Example command
 
 ```
