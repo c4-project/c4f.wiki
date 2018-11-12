@@ -7,14 +7,15 @@ Also see the `README`.
 ### General information
 
 - [[Generating input]]
-- [[Filtering predicates]]: the syntax of `-filter-compilers` and `-filter-machines` flags
+- [[Standard flags]] accepted by every subcommand.
+- [[Filtering predicates]]: the syntax of `-filter-compilers` and `-filter-machines` flags.
 
 ### Command documentation
 
-- [[Compare]]: compare litmus output across compilers
-- [[Explain]]: annotate an assembly file with `act`'s analysis
-- [[Litmusify]]: convert a single assembly file to a litmus test
-- [[Test]]: test compilers using Herd and a Memalloy-style input corpus
+- [[Compare]]: compare litmus output across compilers.
+- [[Explain]]: annotate an assembly file with `act`'s analysis.
+- [[Litmusify]]: convert a single assembly file to a litmus test.
+- [[Test]]: test compilers using Herd and a Memalloy-style input corpus.
 
 ## Information for developers
 
