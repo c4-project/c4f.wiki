@@ -1,4 +1,4 @@
-`act` expects a certain format of input---This page gives tips on how to generate it.
+`act` expects a certain format of input; this page gives tips on how to generate it.
 
 ## Assembly input
 
