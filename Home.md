@@ -6,6 +6,7 @@ Also see the `README`.
 
 ### General information
 
+- [[Supported architectures]]
 - [[Generating input]]
 - [[Standard flags]] accepted by every subcommand.
 - [[Filtering predicates]]: the syntax of `-filter-compilers` and `-filter-machines` flags.
