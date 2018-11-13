@@ -1,4 +1,4 @@
-The `explain` command takes a C or assembly file, as well as a compiler ID, and prints an annotated assembly listing with comments explaining how `act`'s language analysis interpreted each line.  This is useful for debugging `act`'s language analysis and sanitisation processes.
+The `explain` command takes a C or assembly file and prints an annotated assembly listing with comments explaining how `act`'s language analysis interpreted each line.  This is useful for debugging `act`'s language analysis and sanitisation processes.
 
 ## Synopsis
 
