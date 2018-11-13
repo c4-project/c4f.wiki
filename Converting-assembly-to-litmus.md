@@ -52,7 +52,7 @@ Herd doesn't understand the following syntactic sugar:
 - Register names that aren't `UPPERCASE` (lowercase them);
 - `gas`-style comments (remove or convert to OCaml-style).
 
-## Stack operations
+## Stack operations
 
 Herd doesn't (seemingly) implement stacks, so anything that manipulates the stack needs rewriting.  While `memalloy` witnesses don't use stack variables, the compiler (in all its wisdom) might do, so we need to handle them in a rudimentary way.
 
