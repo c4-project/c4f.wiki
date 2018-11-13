@@ -3,14 +3,22 @@ The `explain` command takes a C or assembly file, as well as a compiler ID, and 
 ## Synopsis
 
 ```
-$ act explain [FLAGS] COMPILER_ID FILE
+$ act explain [FLAGS] (-compiler COMPILER_ID | -arch ARCH_NAME) FILE
 ```
 
 ## Details
 
 If the input file is C, `act` runs the compiler associated with the compiler ID, then processes the resulting assembly as if it were passed to `explain` directly.
 
-`[FLAGS]` accepts the [[standard flags]], as well as the following:
+### Flags
+
+`explain` takes the [[standard flags]], as well as the following:
+
+#### Mandatory
+
+- One of `-compiler COMPILER_ID` or `-arch ARCH_NAME`, where `COMPILER_ID` is any [[compiler]] ID in the [[config]] file, and `ARCH_NAME` is any of the [[supported architectures]].  Note that `act` can only explain a C file if given a `-compiler`.
+
+#### Optional
 
 - `-sanitise`: if present and true, `act` does some basic sanitisation on the assembly (for example, removing directives and unused labels).
 - `-c` or `-asm`: overrides `act`'s default file type behaviour, which is to consider the input as C if its name ends in `.c`, or assembly otherwise.
@@ -19,7 +27,7 @@ If the input file is C, `act` runs the compiler associated with the compiler ID,
 ## Example command
 
 ```
-$ act explain explain -track "x,y,P1" -sanitise local.clang.x86.normal local/clang/x86/normal/asm/test_5.s
+$ act explain -track "x,y,P1" -sanitise -compiler local.clang.x86.normal local/clang/x86/normal/asm/test_5.s
 ```
 
 ## Example output
