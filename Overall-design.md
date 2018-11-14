@@ -8,7 +8,7 @@ This page details the overall structural design of `act` at time of writing.
 
 * `utils`: miscellaneous utilities shared by everything else;
 * `lib`: the actual compiler-testing framework;
-* the architecture-specific modules:
+* the [[architecture|Supported architectures]]-specific modules:
   * `x86`: Intel x86;
 * `bin`: the user-facing top-level and glue code.
 
@@ -21,10 +21,14 @@ This contains various things that aren't necessarily `act`-specific, but haven't
 This module contains the following well-defined pieces of functionality (and some other bits that need to be organised):
 
 * the _abstraction layer_ (`Abstract*`), which gives an architecture-independent view of an assembly program;
+* the _compiler interface_ (`Compiler*`), which gives signatures and functors for building up interfaces between `act` and compilers, as well as defining and parsing compiler specs;
 * the _language frontend_ module (`Frontend`), which contains generic parsing and lexing logic used by the language parsers;
-* the _language interface_ (`Language`), which gives signatures and functors for building up interfaces between `act` and assembly languages;
+* the _language interface_ (`Language*`), which gives signatures and functors for building up interfaces between `act` and assembly languages;
 * the _sanitiser_ (`Sanitiser*`), which lowers programs in one of the `lang` languages into a Litmus-ready format using both;
-* the _explainer_, which dumps out the basic analysis for one of the `lang` languages, and thus tells the user how `act` is making its various sanitisation decisions;
+* the _explainer_ (`Explainer`), which dumps out the basic analysis for one of the `lang` languages, and thus tells the user how `act` is making its various sanitisation decisions;
+* various modules that implement the [[config]] system (`Config`, `Spec`, and parts of `Compiler` and `Machine`).
+
+`lib` also contains various utility modules (like `Src_dst` and `Output`) that aren't necessarily coherent groups of `act` functionality, but are too `act`-specific to move to `utils`.
 
 ### Language-specific modules
 
@@ -34,4 +38,16 @@ Generally, they follow the same layout as the parts of `lib` they implement: for
 
 ### `bin`
 
-`bin` contains the `act` top-level, as well as some glue code that connects the language-independent bits in `lib` with the language-specific bits in `x86` etc.  Most of this glue lives in `Language_support`.
+`bin` contains the `act` top-level, as well as some glue code that connects the language-independent bits in `lib` with the language-specific bits in `x86` etc.
+
+Key modules include:
+
+- `Main`: the entry point and command handler for the `act` top-level;
+- A module for each of the subcommands, named after the command;
+- `Common`: glue code shared by various subcommands, but not forming a coherent-enough module to separate out;
+- `Language_support`: most of the aforementioned glue code (more apt name ideas welcomed);
+- `Standard_args`: boilerplate for parsing the [[standard flags]] (and other common-but-not-standard flags).
+
+## See also
+
+- [[Code conventions]]
