@@ -35,3 +35,7 @@ Generally, `act` prefers an immutable, monadic approach to handling state.  This
 (To be fair, it also has disadvantages---lower performance, making stateful programming more tedious, etc.)
 
 The main vehicle for passing state around in computations is the [state monad](https://en.wikipedia.org/wiki/Monad_(functional_programming)#State_monads), which in `act` lives in `Utils.State`.  The sanitiser context in `Lib.Sanitiser_ctx` is an example of this pattern in action.
+
+## Traversing data structures
+
+Most traversable data structures in `act` implement the _monadic fold-mapping_ pattern in `Utils.Fold_map`.  (This is, effectively, a variant of Haskell's [Traversable typeclass](https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Traversable.html), and, in future, it might be replaced or subsumed by a more direct implementation of it.)  This allows mapping, folding, and both-at-the-same-time in terms of a monad like `Ctx` (sanitiser context) or `Or_error` (error handling).
