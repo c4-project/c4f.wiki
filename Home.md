@@ -21,5 +21,12 @@ Also see the `README`.
 ## Information for developers
 
 - [[Code conventions]]: why things are how they are
-- [[Overall design]]: making sense of `act`'s module soup
 - [[Converting assembly to litmus]]: observational notes on how we might sanitise assembly output
+
+### Deep dives
+
+These pages discuss bits of `act`'s design in detail.
+
+- [[Overall design]]: making sense of `act`'s module soup
+- [[Abstract program model]]: the `Abstract_*` modules and how they work
+- [[Language abstraction layer]]: the `Language_*` modules and how they work
