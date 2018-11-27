@@ -20,15 +20,27 @@ This contains various things that aren't necessarily `act`-specific, but haven't
 
 This module contains the following well-defined pieces of functionality (and some other bits that need to be organised):
 
-* the _abstraction layer_ (`Abstract*`), which gives an architecture-independent view of an assembly program;
-* the _compiler interface_ (`Compiler*`), which gives signatures and functors for building up interfaces between `act` and compilers, as well as defining and parsing compiler specs;
+#### Language support
+
+* the _[[abstract program model]]_ (`Abstract*`), which gives an architecture-independent view of an assembly program;
 * the _language frontend_ module (`Frontend`), which contains generic parsing and lexing logic used by the language parsers;
 * the _language interface_ (`Language*`), which gives signatures and functors for building up interfaces between `act` and assembly languages;
-* the _sanitiser_ (`Sanitiser*`), which lowers programs in one of the `lang` languages into a Litmus-ready format using both;
-* the _explainer_ (`Explainer`), which dumps out the basic analysis for one of the `lang` languages, and thus tells the user how `act` is making its various sanitisation decisions;
-* various modules that implement the [[config]] system (`Config`, `Spec`, and parts of `Compiler` and `Machine`).
 
-`lib` also contains various utility modules (like `Src_dst` and `Output`) that aren't necessarily coherent groups of `act` functionality, but are too `act`-specific to move to `utils`.
+#### Assembly analysis
+
+* the _sanitiser_ (`Sanitiser*`), which lowers assembly programs into a Litmus-ready format;
+* the _explainer_ (`Explainer`), which dumps out the basic analysis for an assembly program, and thus tells the user how `act` is making its various sanitisation decisions;
+* the _assembly job runner_ (`Asm_job`), which adds a layer on top of `Sanitiser` and `Explainer` that handles general file I/O and bookkeeping;
+
+#### Compilation
+
+* the _compiler interface_ (`Compiler*`), which gives signatures and functors for building up interfaces between `act` and compilers, as well as defining and parsing compiler specs;
+* the _compiler tester_ (`Tester`), which implements most of the `act test` command;
+
+#### Miscellanea
+
+* various modules that implement the [[config]] system (`Config`, `Spec`, and parts of `Compiler` and `Machine`).
+* various utility modules (like `Src_dst` and `Output`) that aren't necessarily coherent groups of `act` functionality, but are too `act`-specific to move to `utils`.
 
 ### Language-specific modules
 
