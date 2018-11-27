@@ -37,7 +37,7 @@ This module contains the following well-defined pieces of functionality (and som
 * the _compiler interface_ (`Compiler*`), which gives signatures and functors for building up interfaces between `act` and compilers, as well as defining and parsing compiler specs;
 * the _compiler tester_ (`Tester`), which implements most of the `act test` command;
 
-#### Miscellanea
+#### Miscellanea
 
 * various modules that implement the [[config]] system (`Config`, `Spec`, and parts of `Compiler` and `Machine`).
 * various utility modules (like `Src_dst` and `Output`) that aren't necessarily coherent groups of `act` functionality, but are too `act`-specific to move to `utils`.
