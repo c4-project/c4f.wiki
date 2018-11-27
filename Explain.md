@@ -22,12 +22,15 @@ If the input file is C, `act` runs the compiler associated with the compiler ID,
 
 - `-sanitise`: if present and true, `act` does some basic sanitisation on the assembly (for example, removing directives and unused labels).
 - `-c` or `-asm`: overrides `act`'s default file type behaviour, which is to consider the input as C if its name ends in `.c`, or assembly otherwise.
-- `-track SYMBOLS`: asks `act` to try to locate the given symbols (a single comma-delimited string) in the assembly.  If any tracked symbols were located, `act` will print out the mapping.
+- `-cvars GLOBALS`: asks `act` to try to find the given C variables (given as a comma-delimited string) in the assembly, and print out their mapping at the end.
+- `-detailed`: asks `act` to print out a more elaborate representation of the [[abstract program model]] it
+  built.  This form isn't as close to the assembly as the standard one, but is more useful for in-depth debugging.
+- `-as-assembly`: The opposite of `-detailed`, enabled by default.
 
 ## Example command
 
 ```
-$ act explain -track "x,y,P1" -sanitise -compiler local.clang.x86.normal local/clang/x86/normal/asm/test_5.s
+$ act explain -cvars "x,y,P1" -sanitise -compiler local.clang.x86.normal local/clang/x86/normal/asm/test_5.s
 ```
 
 ## Example output
