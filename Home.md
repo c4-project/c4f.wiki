@@ -30,3 +30,4 @@ These pages discuss bits of `act`'s design in detail.
 - [[Overall design]]: making sense of `act`'s module soup
 - [[Abstract program model]]: the `Abstract_*` modules and how they work
 - [[Language abstraction layer]]: the `Language_*` modules and how they work
+- [[Sanitiser]]: the `Sanitiser_*` modules and how they work
