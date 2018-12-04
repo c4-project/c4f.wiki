@@ -1,4 +1,4 @@
-The **abstract program model** lies in the `Lib.Abstract*` modules, and represents an architecture-neutral, generic model of an assembly program.
+The **abstract program model** lies in the `Abstract.*` modules, and represents an architecture-neutral, generic model of an assembly program.  It differs from the [[language abstraction layer]] in that translation to the abstract form is one-way, loses concrete information, and allows analysis without carrying around language-specific modules.
 
 ## Components
 
