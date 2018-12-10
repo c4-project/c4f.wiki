@@ -38,17 +38,17 @@ The main vehicle for passing state around in computations is the [state monad](h
 
 ## Traversing data structures
 
-Most traversable data structures in `act` implement the _monadic fold-mapping_ pattern in `Utils.Fold_map`.  (This is, effectively, a variant of Haskell's [Traversable typeclass](https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Traversable.html), but generalising `fold_map` (or `mapAccumL` in Haskell) instead of `map`.
-(In future, it might be replaced or subsumed by a more direct implementation of it.)
+Most traversable data structures in `act` implement the _traversable_ pattern in `Utils.Traversable`.  This is, effectively, a variant of Haskell's [Traversable typeclass](https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Traversable.html).
 
 This allows mapping, folding, and both-at-the-same-time in terms of a monad like `Ctx` (sanitiser context) or `Or_error` (error handling).
 
 ### Usage
 
-To use a container module `C` that implements `Utils.Fold_map.ContainerN`...
+To use a container module `C` that implements `Utils.Traversable.ContainerN`...
 
 - ...outside a monad, just use the usual `Container`-style functions (`C.map`, `C.fold`, `C.iter`, `C.mapi`, etc).
-- ...inside the `Or_error` monad (eg, when doing a traversal that can fail), use `C.With_errors`; with the exception of `fold_map`, each function is named `xyzM` where `xyz` is its non-monadic equivalent.
+- ...inside the `Or_error` monad (eg, when doing a traversal that can fail), use `C.With_errors`;
+  each function is named `xyz_m` where `xyz` is its non-monadic equivalent.
 - ...inside another monad with module `M`, use `On_monad (M)`; this builds a module with the same signature as `With_errors`, but over the other monad.
 
 To use this interface on lists and options, use `Utils.My_list` and `Utils.My_option`.
