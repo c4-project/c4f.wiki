@@ -1,4 +1,4 @@
-Each `act` subcommand takes the following command-line flags:
+Each `act` subcommand takes the following **standard flags** on the command line.
 
 ## Controlling output
 
@@ -7,7 +7,7 @@ Each `act` subcommand takes the following command-line flags:
 
 ## Overriding defaults
 
-- `-spec FILE`: tells `act` to read its [configuration] from `FILE`.  (It defaults to `compiler.spec`.)
+- `-config FILE`: tells `act` to read its [[configuration]] from `FILE`.  (It defaults to `act.conf`.)
 
 ## Miscellaneous
 
