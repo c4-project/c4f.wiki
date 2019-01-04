@@ -8,13 +8,16 @@ This page details the overall structural design of `act` at time of writing.
 
 * `utils`: miscellaneous utilities shared by everything else;
 * `lib`: the actual compiler-testing framework;
+* `abstract`: the [[abstract program model]];
+* `litmus`: support for the [[litmus tests]] format;
 * the [[architecture|Supported architectures]]-specific modules:
   * `x86`: Intel x86;
+  * `c`: C (which technically isn't an architecture, but shares a lot of the same infrastructure);
 * `bin`: the user-facing top-level and glue code.
 
 ### `utils`
 
-This contains various things that aren't necessarily `act`-specific, but haven't yet been generalised out of `act`: monads, monad transformers, extensions to `Core`, and so on.
+This contains various things that aren't necessarily `act`-specific, but haven't yet been generalised out of `act`.
 
 ### `lib`
 
@@ -22,7 +25,6 @@ This module contains the following well-defined pieces of functionality (and som
 
 #### Language support
 
-* the _[[abstract program model]]_ (`Abstract*`), which gives an architecture-independent view of an assembly program;
 * the _language frontend_ module (`Frontend`), which contains generic parsing and lexing logic used by the language parsers;
 * the _language interface_ (`Language*`), which gives signatures and functors for building up interfaces between `act` and assembly languages;
 
@@ -39,12 +41,20 @@ This module contains the following well-defined pieces of functionality (and som
 
 #### Miscellanea
 
-* various modules that implement the [[config]] system (`Config`, `Spec`, and parts of `Compiler` and `Machine`).
+* various modules that implement the [[configuration]] system (`Config`, `Spec`, and parts of `Compiler` and `Machine`).
 * various utility modules (like `Src_dst` and `Output`) that aren't necessarily coherent groups of `act` functionality, but are too `act`-specific to move to `utils`.
+
+### Abstract program model
+
+See [[the main page|abstract program model]].
+
+### Litmus language support
+
+See [[the main page|litmus tests]].
 
 ### Language-specific modules
 
-These modules contain the language frontends (lexers and parsers), as well as very basic semantic analysis, for the various languages `act` understands (at time of writing, only x86).
+These modules contain the language frontends (lexers and parsers), as well as very basic semantic analysis, for the various languages `act` understands (at time of writing, x86 and C).
 
 Generally, they follow the same layout as the parts of `lib` they implement: for example, language frontends will usually appear in the `Frontend` module, language analysis in the `Language` module, and so on.
 
