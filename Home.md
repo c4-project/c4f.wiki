@@ -2,7 +2,7 @@
 
 ## Information for users
 
-Also see the `README`.
+Also see the [README](https://github.com/MattWindsor91/act/blob/master/README.md).
 
 ### General information
 
