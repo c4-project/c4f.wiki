@@ -1,4 +1,4 @@
-The **sanitiser** is the part of `act` that reduces assembly listings from compilers to a form suitable for [[litmusification|litmusify]].  Since it performs direct manipulations on the assembly, it is arguably the most complex and potentially error-prone part of `act`.
+The **sanitiser** is the part of `act` that reduces assembly listings from compilers to a form suitable for conversion to [[litmus tests]].  Since it performs direct manipulations on the assembly, it is arguably the most complex and potentially error-prone part of `act`.
 
 ## Specific sanitiser passes
 
