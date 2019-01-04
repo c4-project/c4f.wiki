@@ -12,6 +12,15 @@ Also see the `README`.
 - [[Standard flags]] accepted by every subcommand.
 - [[Filtering predicates]]: the syntax of `-filter-compilers` and `-filter-machines` flags.
 
+### External tools
+
+`act` interfaces with several external tools (besides compilers), which need their own set-up and configuration:
+
+- [[C preprocessor]] (for interpreting raw C files)
+- [[Herd]] (for simulating C and assembly behaviours)
+- [[Litmus]] (for sampling assembly behaviours from the local machine)
+- [[Memalloy]] (for generating [[Test]] input)
+
 ### Command documentation
 
 - [[Compare]]: compare litmus output across compilers.
