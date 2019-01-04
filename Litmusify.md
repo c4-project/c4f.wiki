@@ -1,4 +1,4 @@
-The `litmusify` command takes a C or assembly file and converts it to a [[litmus test|litmus tests]], suitable for consumption by [[herd]] or [[litmus]].  It allows one-shot investigation of single files, in contrast to [[test]], which performs a full test cycle.
+The **litmusify** command takes a C or assembly file and converts it to a [[litmus test|litmus tests]], suitable for consumption by [[herd]] or [[litmus]].  It allows one-shot investigation of single files, in contrast to [[test]], which performs a full test cycle.
 
 ## Synopsis
 
