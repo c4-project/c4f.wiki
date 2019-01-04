@@ -1,4 +1,4 @@
-Many of the `act` subcommands that range over multiple compilers take two optional arguments, `-filter-machines` and `-filter-compilers`.  These arguments accept S-expressions that tell `act` how to choose which [[machines]] and [[compilers]] to use.
+Many of the `act` subcommands that range over multiple compilers take two optional arguments, `-filter-machines` and `-filter-compilers`.  These arguments accept **filtering predicates**: S-expressions that tell `act` how to choose which [[machines]] and [[compilers]] to use.
 
 **Note:** As with most `act` things, these languages are under construction and subject to a lot of change.
 
@@ -49,7 +49,7 @@ is_local                       ; enables only machines that are considered 'loca
 - `(id <predicate>)`: true if the ID predicate (see above) is true for the compiler's ID;
 - `(machine <predicate>)`: true if the machine predicate (see above) is true for the compiler's machine.
 
-### Examples
+### Examples
 
 ```lisp
 (id (contains "O3"))           ; select all compilers with the tag 'O3' somewhere in their IDs
@@ -64,3 +64,6 @@ is_local                       ; enables only machines that are considered 'loca
                                ; other compiler-specific predicates
 ```
 
+## Predicates over sanitiser passes
+
+`act` exposes a similar language for choosing which [[sanitiser]] passes to run in commands that do sanitisation.
