@@ -14,7 +14,17 @@ Internally, the predicates parse as [blang](https://ocaml.janestreet.com/ocaml-c
 * `(not <expr>)`, where `<expr>` is a predicate;
 * `(if <cond> <true> <false>)`, where `<cond>`, `<true>`, and `<false>` are all predicates.
 
-## Predicates over IDs
+## Primitive predicates
+
+For up-to-date documentation on primitive predicates, run:
+
+```
+$ act configure list-predicates
+```
+
+The documentation below may lag slightly behind reality.
+
+### Predicates over IDs
 
 These predicates can be used in both machine and compiler filters, using the `id <primitive>` form.
 
@@ -25,7 +35,7 @@ All ID predicates are case-insensitive and don't distinguish between tag separat
 - `(has_prefix <string>)`: true if the ID contains the ID represented by `<string>` as a prefix;
 - `(has_tag <string>)`: true if the ID contains the _single tag_ represented by `<string>`.
 
-## Predicates over machines
+### Predicates over machines
 
 - `(id <predicate>)`: true if the ID predicate (see above) is true for the machine's ID;
 - `is_local`: true if the machine is local (e.g. not connected via SSH);
@@ -33,7 +43,7 @@ All ID predicates are case-insensitive and don't distinguish between tag separat
 
 Note that `is_local` differs from `(not is_remote)`, and `is_remote` from `(not is_local)`, if it isn't possible to determine at filter time whether the machine is local or remote.  In these cases, the `is_XYZ` predicates return `false` (and so their `not` counterparts return `true`).
 
-### Examples
+#### Examples
 
 ```lisp
 (id (contains "linux"))        ; select all machines with the tag 'linux' somewhere in their IDs
@@ -44,12 +54,12 @@ is_local                       ; enables only machines that are considered 'loca
                                ; (see above for the distinction between this and is_local)
 ```
 
-## Predicates over compilers
+### Predicates over compilers
 
 - `(id <predicate>)`: true if the ID predicate (see above) is true for the compiler's ID;
 - `(machine <predicate>)`: true if the machine predicate (see above) is true for the compiler's machine.
 
-### Examples
+#### Examples
 
 ```lisp
 (id (contains "O3"))           ; select all compilers with the tag 'O3' somewhere in their IDs
@@ -64,6 +74,16 @@ is_local                       ; enables only machines that are considered 'loca
                                ; other compiler-specific predicates
 ```
 
-## Predicates over sanitiser passes
+### Predicates over sanitiser passes
 
-`act` exposes a similar language for choosing which [[sanitiser]] passes to run in commands that do sanitisation.
+`act` exposes a similar language for choosing which [[sanitiser]] passes to run in commands that do sanitisation.  This language's primitives include individual passes (whose names start with a letter) as well as sets of predicates (whose names start with a `%`).
+
+#### Sets
+
+- `%default`: expands to whichever set of passes would be used if a predicate wasn't being applied.  **Note:** this is _not_ implicitly included in a predicate---to add to the defaults, use `(or %default ...)`, and to remove from them, use `(and %default (not ...))`
+- `%standard`: expands to the fairly-comprehensive set of passes used in most situations.
+- `%explain`: expands to a small set of lightweight passes useful for cleaning up assembly while using the [[explainer]].
+
+#### Passes
+
+Since the sanitiser is constantly expanding, a list of individual passes would quickly go out of date---for now, use `list-predicates`.
