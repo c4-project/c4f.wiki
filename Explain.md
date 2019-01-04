@@ -16,7 +16,7 @@ If the input file is C, `act` runs the compiler associated with the compiler ID,
 
 #### Mandatory
 
-- One of `-compiler COMPILER_ID` or `-arch ARCH_NAME`, where `COMPILER_ID` is any [[compiler]] ID in the [[config]] file, and `ARCH_NAME` is any of the [[supported architectures]].  Note that `act` can only explain a C file if given a `-compiler`.
+- One of `-compiler COMPILER_ID` or `-arch ARCH_NAME`, where `COMPILER_ID` is any [[compiler]] ID in the [[configuration]] file, and `ARCH_NAME` is any of the [[supported architectures]].  Note that `act` can only explain a C file if given a `-compiler`.
 
 #### Optional
 
