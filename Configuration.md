@@ -21,6 +21,8 @@
 
 The `machine ID { ... }` block tells `act` about a machine on which it can run compilers.
 
+See [[machine configuration]] for more details.
+
 ##### Example
 
 ```
@@ -31,12 +33,19 @@ machine example {
     user "johndoe"
     copy to "/home/johndoe/actscratch"
   }
+
+  litmus {
+    enabled on
+    cmd "/usr/local/bin/litmus7"
+  }
 }
 ```
 
 #### `compiler`: set up a compiler
 
 The `compiler ID { ... }` block tells `act` about a compiler it can use.  `act` uses `compiler` blocks both for running compiler [[test]]s, and also to compile single files in other modes.
+
+See [[compiler configuration]] for more details.
 
 ##### Example
 
@@ -56,7 +65,7 @@ compiler gcc.x86 {
 
 #### `cpp`: configure the C preprocessor
 
-The `cpp { ... }` block tells `act` how to run the C preprocessor.  `act` uses the C preprocessor whenever it needs to read a (non-Litmus) C program.
+The `cpp { ... }` block tells `act` how to run the [[C preprocessor]].  `act` uses the C preprocessor whenever it needs to read a (non-Litmus) C program.
 
 ##### Example
 
@@ -64,6 +73,7 @@ The `cpp { ... }` block tells `act` how to run the C preprocessor.  `act` uses t
 cpp {
   enabled on
   cmd "cpp"
+  argv "-DNO_PTHREADS" "-P" # suppress line directives and memalloy pthread harnesses
 }
 ```
 
@@ -81,3 +91,7 @@ herd {
   asm_model x86.intel "x86_example.cat"
 }
 ```
+
+#### `litmus`: configure the Litmus memory model investigator
+
+See [[machine configuration]]: since `litmus` checks behaviours by running programs, we associate its configuration with the machine on which the programs should be run.
