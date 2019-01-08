@@ -11,6 +11,7 @@ Also see the [README](https://github.com/MattWindsor91/act/blob/master/README.md
 - [[Generating input]]
 - [[Standard flags]] accepted by every subcommand.
 - [[Filtering predicates]]: the syntax of `-filter-compilers` and `-filter-machines` flags.
+- The [[C subset]] `act` understands internally.
 
 ### External tools
 
