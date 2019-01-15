@@ -24,11 +24,13 @@ Also see the [README](https://github.com/MattWindsor91/act/blob/master/README.md
 
 ### Command documentation
 
+- [[C]]: various utilities for dealing with C files.
 - [[Compare]]: compare litmus output across compilers.
+- [[Configure]]: various tools for dealing with `act` [[configuration]].
 - [[Explain]]: annotate an assembly file with `act`'s analysis.
 - [[Litmusify]]: convert a single assembly file to a litmus test.
 - [[Test]]: test compilers using Herd and a Memalloy-style input corpus.
-- [[C]]: various utilities for dealing with C files.
+- [[Tool]]: run external tools like [[Herd]] and [[Litmus]] directly.
 - [[Regress]]: regression tests (used mainly by `act`'s build process).
 
 ## Information for developers
