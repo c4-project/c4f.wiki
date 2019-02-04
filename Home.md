@@ -24,14 +24,35 @@ Also see the [README](https://github.com/MattWindsor91/act/blob/master/README.md
 
 ### Command documentation
 
-- [[C]]: various utilities for dealing with C files.
-- [[Compare]]: compare litmus output across compilers.
-- [[Configure]]: various tools for dealing with `act` [[configuration]].
-- [[Explain]]: annotate an assembly file with `act`'s analysis.
+#### Running tests
+
+These are the main test drivers; they combine many of the tasks done by the smaller sub-commands in the process of running tests.
+
 - [[Litmusify]]: convert a single assembly file to a litmus test.
 - [[Test]]: test compilers using Herd and a Memalloy-style input corpus.
-- [[Tool]]: run external tools like [[Herd]] and [[Litmus]] directly.
+
+#### Manipulating C files and litmus tests
+
+- [[C]]: various utilities for dealing with C files and litmus tests; most of these expect input in the known [[C subset]].
+  - [[C Delitmus]]: convert a C litmus test into a compilable C11 program.
+  - [[C Explain]]: dump various facts about a C file or litmus test.
+  - [[C Fuzz]]: **experimental and unfinished** mutation of C litmus tests.
+
+#### Exploring compiler output
+
+- [[Compare]]: compare litmus output across compilers.
+- [[Explain]]: annotate an assembly file with `act`'s analysis.
+
+#### Setting up and testing `act`
+
+- [[Configure]]: various tools for dealing with `act` [[configuration]].
 - [[Regress]]: regression tests (used mainly by `act`'s build process).
+
+### Miscellaneous
+
+- [[Tool]]: run external tools like [[Herd]] and [[Litmus]] directly.
+  - Tool Herd: run [[Herd]].
+  - Tool Litmus: run [[Litmus]] on the local machine. 
 
 ## Information for developers
 
