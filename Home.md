@@ -64,6 +64,7 @@ These are the main test drivers; they combine many of the tasks done by the smal
 These pages discuss bits of `act`'s design in detail.
 
 - [[Overall design]]: making sense of `act`'s module soup
+- [[Filters]]: `act`'s usual abstraction for processes that take file input and return file output
 - [[Abstract program model]]: the `abstract/*` modules and how they work
 - [[Language abstraction layer]]: the `lib/Language_*` modules and how they work
 - [[Sanitiser]]: the `lib/Sanitiser_*` modules and how they work
