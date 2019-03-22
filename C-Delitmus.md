@@ -6,7 +6,7 @@ The **c delitmus** command converts C litmus tests into compilable C files.
 $ act c delitmus [FLAGS] path/to/c/litmus/file.litmus
 ```
 
-## Details
+## Details
 
 `act c delitmus` tries to convert a C litmus test to a flat C file, ready for compilation.  Similarly to the [[sanitiser]] for assembly files, the de-litmusifier makes some minor changes to the litmus test:
 
