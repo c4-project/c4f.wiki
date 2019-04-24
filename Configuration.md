@@ -61,6 +61,22 @@ compiler gcc.x86 {
 }
 ```
 
+#### `fuzz`: configure fuzzer weightings
+
+The `fuzz { ... }` block permits overriding `act`'s [[fuzzer|C Fuzz]] action weightings.
+
+See [[fuzzer configuration]] for more details.
+
+#### Example
+
+```
+fuzz {
+  action program.make.empty weight 0
+  store.make.int.single weight 1
+  var.make.global weight 2
+}
+```
+
 ### Helper programs
 
 #### `cpp`: configure the C preprocessor
