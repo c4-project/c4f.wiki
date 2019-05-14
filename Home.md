@@ -64,12 +64,35 @@ These are the main test drivers; they combine many of the tasks done by the smal
 - [[Code conventions]]: why things are how they are
 - [[Converting assembly to litmus]]: observational notes on how we might sanitise assembly output
 
-### Deep dives
+### Libraries (and things that'll become libraries)
+
+These are the constituent (private) libraries of `act`'s codebase (excluding language, compiler, and simulator specific libraries, which are currently also in the codebase and pulled in by `toplevel`).
+
+#### General libraries
+
+- `utils`: [[General utility library]]
+- `act_common`: [[Act common library]]
+
+#### Language services
+
+- `abstract`: [[Abstract program model]]
+- `language`: [[Language abstraction layer]]
+
+#### Main `act` processes
+
+- `lib/sanitiser_` (to be moved): [[Sanitiser]]
+- `lib/explainer_` (to be moved): [[Explainer]]
+- `tester`: [[Test runner]] (used for [[Test]])
+- `sim`: [[Simulator abstraction layer]]
+
+#### Top-level
+
+- `toplevel`: `act` subcommands
+- `bin`: the `act` command itself
+
+### Design
 
 These pages discuss bits of `act`'s design in detail.
 
 - [[Overall design]]: making sense of `act`'s module soup
 - [[Filters]]: `act`'s usual abstraction for processes that take file input and return file output
-- [[Abstract program model]]: the `abstract/*` modules and how they work
-- [[Language abstraction layer]]: the `lib/Language_*` modules and how they work
-- [[Sanitiser]]: the `lib/Sanitiser_*` modules and how they work
