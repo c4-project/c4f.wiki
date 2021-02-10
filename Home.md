@@ -1,10 +1,6 @@
-`act` (automagic compiler tormentor) is a toolbox for testing whether compilers respect the C memory model, based on the `herd` memory model testing system and the `memalloy` C memory model witness generator.
-
-**NOTE:** The documentation on this wiki is outdated and kept here for archival purposes only.  See [the readthedocs pages](https://automagic-compiler-tormentor.readthedocs.io/en/latest/) instead.
+**NOTE:** The documentation on this wiki is unusably outdated and kept here for archival purposes (and possible mining for future documentation projects) only.
 
 ## Information for users
-
-
 
 Also see the [README](https://github.com/MattWindsor91/act/blob/master/README.md).
 
